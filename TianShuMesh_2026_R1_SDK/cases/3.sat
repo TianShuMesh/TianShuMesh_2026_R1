@@ -1,0 +1,338 @@
+2700 0 2 0           
+7 Spatial 14 ACIS 29.0.1 NT 24 Mon Oct 13 15:02:51 2025 
+1 9.9999999999999995e-07 1e-10 
+T @77 4R9MXSX2NJD9C_KJGCWBG94W53PK6QNH5DN4R659BB6CG8PHFBCVK8PDBA9CGANDQ8N3F6QXPBTVP 
+body $2 -1 -1 $-1 0 $3 $-1 $-1 T -7.5 -7 0 7.5 7.5 10 #
+body $4 -1 -1 $-1 0 $5 $-1 $-1 T -1.25 -8.5999999999999996 3.75 1.25 -7 6.25 #
+string_attrib-name_attrib-gen-attrib $-1 -1 $6 $-1 $0 2 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @17 ATTRIB_XACIS_NAME @12 23_Unnamed_1 #
+lump $-1 -1 -1 $-1 $-1 $7 $0 T -7.5 -7 0 7.5 7.5 10 #
+string_attrib-name_attrib-gen-attrib $-1 -1 $8 $-1 $1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @17 ATTRIB_XACIS_NAME @14 23_Unnamed_1_1 #
+lump $-1 -1 -1 $-1 $-1 $9 $1 T -1.25 -8.5999999999999996 3.75 1.25 -7 6.25 #
+properties-ansoft-attrib $-1 -1 $10 $2 $0 1 1 1 1 1 1 1 1 1 1 1 1 0 1 0 1 1 1 @12 23_Unnamed_1 5160 0 0 -2136956768 #
+shell $-1 -1 -1 $-1 $-1 $-1 $11 $-1 $3 T -7.5 -7 0 7.5 7.5 10 #
+properties-ansoft-attrib $-1 -1 $12 $4 $1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 0 1 1 1 @14 23_Unnamed_1_1 5214 0 0 -2136956768 #
+shell $-1 -1 -1 $-1 $-1 $-1 $13 $-1 $5 T -1.25 -8.5999999999999996 3.75 1.25 -7 6.25 #
+render-rbase-attrib $-1 -1 $14 $6 $0 1 1 1 1 1 1 1 1 1 1 1 1 0 1 0 1 1 1 $15 $-1 0 1 1 0 0 0 1 0 0 0 1 0 0 5 1 no_rotate no_reflect no_shear #
+face $16 -1 -1 $-1 $17 $18 $7 $-1 $19 reversed single T -0.25 -7 4.75 0.25 -2 5.25 F #
+render-rbase-attrib $-1 -1 $20 $8 $1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 0 1 1 1 $21 $-1 0 1 1 -0 0 0 0 -1 0 1 0 0 -7.7999999999999998 5 1 rotate no_reflect no_shear #
+face $22 -1 -1 $-1 $23 $24 $9 $-1 $25 reversed single T -0.25 -8.5999999999999996 4.75 0.25 -7 5.25 F #
+rgb_color-st-attrib $-1 -1 $26 $10 $0 2 1 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 0.62745098039215685 0.62745098039215685 0.62745098039215685 #
+rh_material-rh_entity $-1 -1 4 4 @5 plain @5 color -4 0.63500000000000001 0.70999999999999996 0.73299999999999998 @5 phong @14 ambient factor -2 1 @14 diffuse factor -2 0.75 @15 specular factor -2 0.5 @8 exponent -2 10 @14 specular color -4 1 1 1 @4 none @5 plain @5 color -4 0 0 0 #
+fctd_mark-eye-attrib $-1 -1 $27 $-1 $11 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 #
+face $28 -1 -1 $-1 $29 $30 $7 $-1 $31 reversed single T -0.25 -2 4.75 0.25 -2 5.25 F #
+loop $-1 -1 -1 $-1 $32 $33 $11 T -0.25 -2.5 4.75 0.25 -2 5.25 unknown #
+cone-surface $-1 -1 -1 $-1 0 -4.5 5 0 1 0 0.25 0 0 1 I I 0 1 0.25 forward I I I I #
+rgb_color-st-attrib $-1 -1 $34 $12 $1 2 1 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 0.62745098039215685 0.62745098039215685 0.62745098039215685 #
+rh_material-rh_entity $-1 -1 4 4 @5 plain @5 color -4 0.63500000000000001 0.70999999999999996 0.73299999999999998 @5 phong @14 ambient factor -2 1 @14 diffuse factor -2 0.75 @15 specular factor -2 0.5 @8 exponent -2 10 @14 specular color -4 1 1 1 @4 none @5 plain @5 color -4 0 0 0 #
+fctd_mark-eye-attrib $-1 -1 $35 $-1 $13 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 #
+face $36 -1 -1 $-1 $37 $38 $9 $-1 $39 forward single T -1.25 -8.5999999999999996 3.75 1.25 -7 6.25 F #
+loop $-1 -1 -1 $-1 $40 $41 $13 T -0.25 -8.5999999999999996 4.75 0.25 -8.5999999999999996 5.25 unknown #
+cone-surface $-1 -1 -1 $-1 0 -7.7999999999999998 5 0 1 0 0.25 0 0 1 I I 0 1 0.25 forward I I I I #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $42 $14 $0 2 1 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @18 GPC_MATERIAL_INDEX 2 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $43 $16 $11 2 1 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @18 GPC_MATERIAL_INDEX 2 #
+fctd_mark-eye-attrib $-1 -1 $44 $-1 $17 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 #
+face $45 -1 -1 $-1 $46 $47 $7 $-1 $48 reversed single T -0.25 -2.5 0 0.25 -2 5 F #
+loop $-1 -1 -1 $-1 $-1 $49 $17 T -0.25 -2 4.75 0.25 -2 5.25 unknown #
+plane-surface $-1 -1 -1 $-1 0 -2 5 0 1 0 1 0 0 forward_v I I I I #
+loop $-1 -1 -1 $-1 $-1 $50 $11 T -0.25 -7 4.75 0.25 -7 5.25 unknown #
+coedge $-1 -1 -1 $-1 $51 $52 $49 $53 forward $18 $-1 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $54 $20 $1 2 1 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @18 GPC_MATERIAL_INDEX 3 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $55 $22 $13 2 1 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @18 GPC_MATERIAL_INDEX 3 #
+fctd_mark-eye-attrib $-1 -1 $56 $-1 $23 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 #
+face $57 -1 -1 $-1 $58 $59 $9 $-1 $60 forward single T -1.25 -8.5999999999999996 3.75 1.25 -8.5999999999999996 6.25 F #
+loop $-1 -1 -1 $-1 $61 $62 $23 T -1.25 -8.5999999999999996 3.75 1.25 -8.5999999999999996 6.25 unknown #
+cone-surface $-1 -1 -1 $-1 0 -7.7999999999999998 5 0 1 0 1.25 0 0 1 I I 0 1 1.25 forward I I I I #
+loop $-1 -1 -1 $-1 $-1 $63 $13 T -0.25 -7 4.75 0.25 -7 5.25 unknown #
+coedge $-1 -1 -1 $-1 $41 $41 $64 $65 reversed $24 $-1 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $26 $0 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 6 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $27 $11 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 269 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $66 $28 $17 2 1 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @18 GPC_MATERIAL_INDEX 2 #
+fctd_mark-eye-attrib $-1 -1 $67 $-1 $29 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 #
+face $68 -1 -1 $-1 $69 $70 $7 $-1 $71 reversed single T -0.75 -0.75 4.5 0.75 0.75 10 F #
+loop $-1 -1 -1 $-1 $72 $73 $29 T -0.25 -2.5 4.75 0.25 -2 5 unknown #
+cone-surface $-1 -1 -1 $-1 0 -2.25 2.5 0 0 1 0.25 0 0 1 I I 0 1 0.25 forward I I I I #
+coedge $-1 -1 -1 $-1 $49 $49 $33 $53 reversed $30 $-1 #
+coedge $-1 -1 -1 $-1 $50 $50 $74 $75 reversed $32 $-1 #
+coedge $-1 -1 -1 $-1 $76 $33 $77 $78 forward $18 $-1 #
+coedge $-1 -1 -1 $-1 $33 $76 $79 $80 forward $18 $-1 #
+edge $81 -1 -1 $-1 $82 1.5707963267948966 $82 7.8539816339744828 $49 $83 forward @7 unknown T -0.25 -2 4.75 0.25 -2 5.25 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $34 $1 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 136 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $35 $13 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 202 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $84 $36 $23 2 1 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @18 GPC_MATERIAL_INDEX 3 #
+fctd_mark-eye-attrib $-1 -1 $85 $-1 $37 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 #
+face $86 -1 -1 $-1 $-1 $87 $9 $-1 $88 forward single T -1.25 -7 3.75 1.25 -7 6.25 F #
+loop $-1 -1 -1 $-1 $89 $64 $37 T -0.25 -8.5999999999999996 4.75 0.25 -8.5999999999999996 5.25 unknown #
+plane-surface $-1 -1 -1 $-1 0 -8.5999999999999996 5 0 -1 0 -1 0 0 forward_v I I I I #
+loop $-1 -1 -1 $-1 $-1 $90 $23 T -1.25 -7 3.75 1.25 -7 6.25 unknown #
+coedge $-1 -1 -1 $-1 $62 $62 $91 $92 reversed $38 $-1 #
+coedge $-1 -1 -1 $-1 $63 $63 $93 $94 reversed $40 $-1 #
+coedge $-1 -1 -1 $-1 $64 $64 $41 $65 forward $59 $-1 #
+edge $95 -1 -1 $-1 $96 0 $96 6.2831853071795862 $64 $97 forward @7 unknown T -0.25 -8.5999999999999996 4.75 0.25 -8.5999999999999996 5.25 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $44 $17 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 270 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $98 $45 $29 2 1 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @18 GPC_MATERIAL_INDEX 2 #
+fctd_mark-eye-attrib $-1 -1 $99 $-1 $46 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 #
+face $100 -1 -1 $-1 $101 $102 $7 $-1 $103 reversed single T -0.75 -0.75 4.5 0.75 0.75 4.5 F #
+loop $-1 -1 -1 $-1 $104 $105 $46 T -0.75 -0.75 4.5 0.75 0.75 4.5 unknown #
+cone-surface $-1 -1 -1 $-1 0 0 7.25 0 0 1 0.75 0 0 1 I I 0 1 0.75 forward I I I I #
+loop $-1 -1 -1 $-1 $-1 $106 $29 T -0.25 -2.5 0 0.25 -2 0 unknown #
+coedge $-1 -1 -1 $-1 $77 $79 $76 $107 reversed $47 $-1 #
+coedge $-1 -1 -1 $-1 $74 $74 $50 $75 forward $108 $-1 #
+edge $109 -1 -1 $-1 $110 0 $110 6.2831853071795862 $74 $111 forward @7 unknown T -0.25 -7 4.75 0.25 -7 5.25 #
+coedge $-1 -1 -1 $-1 $52 $51 $73 $107 forward $18 $-1 #
+coedge $-1 -1 -1 $-1 $79 $73 $51 $78 reversed $47 $-1 #
+edge $112 -1 -1 $-1 $82 6.1232339957367648e-17 $113 1.5707963267948966 $77 $114 forward @7 unknown T 1.5308084989341909e-17 -2.25 4.75 0.25 -2 5 #
+coedge $-1 -1 -1 $-1 $73 $77 $52 $80 reversed $47 $-1 #
+edge $115 -1 -1 $-1 $116 -1.5707963267948966 $82 6.1232339957367648e-17 $79 $117 forward @7 unknown T -0.25 -2.25 4.75 1.5308084989341912e-17 -2 5 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $53 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 280 #
+vertex $118 -1 -1 $-1 $80 $119 #
+ellipse-curve $-1 -1 -1 $-1 0 -2 5 0 1 0 0.25 0 0 1 I I #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $56 $23 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 137 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $120 $57 $37 2 1 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @18 GPC_MATERIAL_INDEX 3 #
+fctd_mark-eye-attrib $-1 -1 $121 $-1 $58 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 #
+loop $-1 -1 -1 $-1 $122 $93 $58 T -0.25 -7 4.75 0.25 -7 5.25 unknown #
+plane-surface $-1 -1 -1 $-1 0 -7 5 0 1 0 1 0 0 forward_v I I I I #
+loop $-1 -1 -1 $-1 $-1 $91 $37 T -1.25 -8.5999999999999996 3.75 1.25 -8.5999999999999996 6.25 unknown #
+coedge $-1 -1 -1 $-1 $90 $90 $123 $124 reversed $61 $-1 #
+coedge $-1 -1 -1 $-1 $91 $91 $62 $92 forward $89 $-1 #
+edge $125 -1 -1 $-1 $126 0 $126 6.2831853071795862 $91 $127 forward @7 unknown T -1.25 -8.5999999999999996 3.75 1.25 -8.5999999999999996 6.25 #
+coedge $-1 -1 -1 $-1 $93 $93 $63 $94 forward $87 $-1 #
+edge $128 -1 -1 $-1 $129 0 $129 6.2831853071795862 $93 $130 forward @7 unknown T -0.25 -7 4.75 0.25 -7 5.25 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $65 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 203 #
+vertex $131 -1 -1 $-1 $65 $132 #
+ellipse-curve $-1 -1 -1 $-1 0 -8.5999999999999996 5 0 1 0 0.25 0 0 1 I I #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $67 $29 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 271 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $133 $68 $46 2 1 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @18 GPC_MATERIAL_INDEX 2 #
+fctd_mark-eye-attrib $-1 -1 $134 $-1 $69 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 #
+face $135 -1 -1 $-1 $136 $137 $7 $-1 $138 forward single T -1.3 -1.3 2 1.3 1.3 9.5 F #
+loop $-1 -1 -1 $-1 $-1 $139 $69 T -0.75 -0.75 4.5 0.75 0.75 4.5 unknown #
+plane-surface $-1 -1 -1 $-1 0 0 4.5 0 0 -1 -1 0 0 forward_v I I I I #
+loop $-1 -1 -1 $-1 $-1 $140 $46 T -0.75 -0.75 10 0.75 0.75 10 unknown #
+coedge $-1 -1 -1 $-1 $105 $105 $139 $141 forward $70 $-1 #
+coedge $-1 -1 -1 $-1 $106 $106 $142 $143 reversed $72 $-1 #
+edge $144 -1 -1 $-1 $113 -1.5707963267948966 $116 1.5707963267948966 $73 $145 forward @7 unknown T -0.25 -2.5 4.75 0.25 -2.25 5 #
+loop $-1 -1 -1 $-1 $146 $74 $147 T -0.25 -7 4.75 0.25 -7 5.25 unknown #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $75 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 284 #
+vertex $148 -1 -1 $-1 $75 $149 #
+ellipse-curve $-1 -1 -1 $-1 0 -7 5 0 1 0 0.25 0 0 1 I I #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $78 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 281 #
+vertex $150 -1 -1 $-1 $107 $151 #
+ellipse-curve $-1 -1 -1 $-1 0 -2.25 5 -0 -0.70710678118654746 -0.70710678118654746 0 0.25 -0.25 0.70710678118654746 I I #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $80 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 283 #
+vertex $152 -1 -1 $-1 $107 $153 #
+ellipse-curve $-1 -1 -1 $-1 0 -2.25 5 -0 -0.70710678118654746 -0.70710678118654746 0 0.25 -0.25 0.70710678118654746 I I #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $82 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 294 #
+point $-1 -1 -1 $-1 1.5308084989341912e-17 -2 4.75 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $85 $37 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 138 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $154 $86 $58 2 1 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @18 GPC_MATERIAL_INDEX 3 #
+loop $-1 -1 -1 $-1 $-1 $123 $58 T -1.25 -7 3.75 1.25 -7 6.25 unknown #
+coedge $-1 -1 -1 $-1 $123 $123 $90 $124 forward $122 $-1 #
+edge $155 -1 -1 $-1 $156 0 $156 6.2831853071795862 $123 $157 forward @7 unknown T -1.25 -7 3.75 1.25 -7 6.25 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $92 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 140 #
+vertex $158 -1 -1 $-1 $92 $159 #
+ellipse-curve $-1 -1 -1 $-1 0 -8.5999999999999996 5 0 -1 0 1.25 0 0 1 I I #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $94 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 204 #
+vertex $160 -1 -1 $-1 $94 $161 #
+ellipse-curve $-1 -1 -1 $-1 0 -7 5 -0 -1 0 0.25 0 0 1 I I #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $96 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 205 #
+point $-1 -1 -1 $-1 0.25 -8.5999999999999996 5 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $99 $46 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 272 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $162 $100 $69 2 1 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @18 GPC_MATERIAL_INDEX 2 #
+fctd_mark-eye-attrib $-1 -1 $163 $-1 $101 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 #
+face $164 -1 -1 $-1 $165 $166 $7 $-1 $167 forward single T -1.3 -1.3 2 1.3 1.3 2 F #
+loop $-1 -1 -1 $-1 $168 $169 $101 T -1.3 -1.3 2 1.3 1.3 2 unknown #
+cone-surface $-1 -1 -1 $-1 0 0 5.75 0 0 1 1.3 0 0 1 I I 0 1 1.3 forward I I I I #
+coedge $-1 -1 -1 $-1 $139 $139 $105 $141 reversed $102 $-1 #
+coedge $-1 -1 -1 $-1 $140 $140 $170 $171 reversed $104 $-1 #
+edge $172 -1 -1 $-1 $173 0 $173 6.2831853071795862 $139 $174 forward @7 unknown T -0.75 -0.75 4.5 0.75 0.75 4.5 #
+coedge $-1 -1 -1 $-1 $142 $142 $106 $143 forward $175 $-1 #
+edge $176 -1 -1 $-1 $177 0 $177 6.2831853071795862 $142 $178 forward @7 unknown T -0.25 -2.5 0 0.25 -2 0 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $107 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 282 #
+ellipse-curve $-1 -1 -1 $-1 0 -2.25 5 0 0.70710678118654746 -0.70710678118654746 0 -0.25 -0.25 0.70710678118654746 I I #
+loop $-1 -1 -1 $-1 $-1 $179 $147 T -2.6925824035672519 -7 0 2.6925824035672519 -7 10 unknown #
+face $180 -1 -1 $-1 $181 $108 $7 $-1 $182 forward single T -2.6925824035672519 -7 0 2.6925824035672519 -7 10 F #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $110 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 297 #
+point $-1 -1 -1 $-1 0.25 -7 5 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $113 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 295 #
+point $-1 -1 -1 $-1 0.25 -2.25 5 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $116 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 296 #
+point $-1 -1 -1 $-1 -0.25 -2.25 5 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $121 $58 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 139 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $124 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 141 #
+vertex $183 -1 -1 $-1 $124 $184 #
+ellipse-curve $-1 -1 -1 $-1 0 -7 5 0 1 0 1.25 0 0 1 I I #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $126 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 142 #
+point $-1 -1 -1 $-1 1.25 -8.5999999999999996 5 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $129 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 206 #
+point $-1 -1 -1 $-1 0.25 -7 5 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $134 $69 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 273 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $185 $135 $101 2 1 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @18 GPC_MATERIAL_INDEX 2 #
+fctd_mark-eye-attrib $-1 -1 $186 $-1 $136 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 #
+face $187 -1 -1 $-1 $188 $189 $7 $-1 $190 reversed single T -4.4000000000000004 -4.4000000000000004 8.5 4.4000000000000004 4.4000000000000004 8.5 F #
+loop $-1 -1 -1 $-1 $-1 $191 $136 T -1.3 -1.3 2 1.3 1.3 2 unknown #
+plane-surface $-1 -1 -1 $-1 0 0 2 0 0 -1 -1 0 0 forward_v I I I I #
+loop $-1 -1 -1 $-1 $-1 $192 $101 T -1.3 -1.3 9.5 1.3 1.3 9.5 unknown #
+coedge $-1 -1 -1 $-1 $169 $169 $191 $193 reversed $137 $-1 #
+coedge $-1 -1 -1 $-1 $170 $170 $140 $171 forward $194 $-1 #
+edge $195 -1 -1 $-1 $196 0 $196 6.2831853071795862 $170 $197 forward @7 unknown T -0.75 -0.75 10 0.75 0.75 10 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $141 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 286 #
+vertex $198 -1 -1 $-1 $141 $199 #
+ellipse-curve $-1 -1 -1 $-1 0 0 4.5 0 0 -1 0.75 0 0 1 I I #
+loop $-1 -1 -1 $-1 $200 $142 $201 T -0.25 -2.5 0 0.25 -2 0 unknown #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $143 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 285 #
+vertex $202 -1 -1 $-1 $143 $203 #
+ellipse-curve $-1 -1 -1 $-1 0 -2.25 0 0 0 1 0.25 0 0 1 I I #
+coedge $-1 -1 -1 $-1 $204 $205 $206 $207 reversed $146 $-1 #
+fctd_mark-eye-attrib $-1 -1 $208 $-1 $147 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 #
+face $209 -1 -1 $-1 $210 $194 $7 $-1 $211 forward single T -7.5 -7 10 7.5 7.5 10 F #
+plane-surface $-1 -1 -1 $-1 0 -7 5 0 -1 0 0 0 -1 forward_v I I I I #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $156 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 143 #
+point $-1 -1 -1 $-1 1.25 -7 5 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $163 $101 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 274 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $212 $164 $136 2 1 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @18 GPC_MATERIAL_INDEX 2 #
+fctd_mark-eye-attrib $-1 -1 $213 $-1 $165 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 #
+face $214 -1 -1 $-1 $215 $216 $7 $-1 $217 reversed single T -4.4000000000000004 -4.4000000000000004 8.5 4.4000000000000004 4.4000000000000004 9.5 F #
+loop $-1 -1 -1 $-1 $218 $219 $165 T -4.4000000000000004 -4.4000000000000004 8.5 4.4000000000000004 4.4000000000000004 8.5 unknown #
+plane-surface $-1 -1 -1 $-1 0 0 8.5 0 0 -1 -1 0 0 forward_v I I I I #
+coedge $-1 -1 -1 $-1 $191 $191 $169 $193 forward $166 $-1 #
+coedge $-1 -1 -1 $-1 $192 $192 $220 $221 forward $168 $-1 #
+edge $222 -1 -1 $-1 $223 0 $223 6.2831853071795862 $191 $224 forward @7 unknown T -1.3 -1.3 2 1.3 1.3 2 #
+loop $-1 -1 -1 $-1 $225 $170 $181 T -0.75 -0.75 10 0.75 0.75 10 unknown #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $171 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 287 #
+vertex $226 -1 -1 $-1 $171 $227 #
+ellipse-curve $-1 -1 -1 $-1 0 0 10 -0 -0 -1 0.75 0 0 1 I I #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $173 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 299 #
+point $-1 -1 -1 $-1 0.75 0 4.5 #
+loop $-1 -1 -1 $-1 $228 $229 $201 T -1.8 -1.8 0 1.8 1.8 0 unknown #
+face $230 -1 -1 $-1 $-1 $175 $7 $-1 $231 forward single T -7.5 -7 0 7.5 7.5 0 F #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $177 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 298 #
+point $-1 -1 -1 $-1 0.25 -2.25 0 #
+coedge $-1 -1 -1 $-1 $232 $179 $233 $234 reversed $146 $-1 #
+coedge $-1 -1 -1 $-1 $179 $232 $235 $236 reversed $146 $-1 #
+coedge $-1 -1 -1 $-1 $237 $238 $179 $207 forward $239 $-1 #
+edge $240 -1 -1 $-1 $241 -5 $242 5 $206 $243 forward @7 unknown T -2.6925824035672519 -7 0 -2.6925824035672519 -7 10 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $244 $180 $147 2 1 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @18 GPC_MATERIAL_INDEX 2 #
+fctd_mark-eye-attrib $-1 -1 $245 $-1 $181 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 #
+face $246 -1 -1 $-1 $201 $239 $7 $-1 $247 forward single T -7.5 -7 0 7.5 7.5 10 F #
+plane-surface $-1 -1 -1 $-1 0 0 10 0 0 1 1 0 0 forward_v I I I I #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $186 $136 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 275 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $248 $187 $165 2 1 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @18 GPC_MATERIAL_INDEX 2 #
+fctd_mark-eye-attrib $-1 -1 $249 $-1 $188 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 #
+face $250 -1 -1 $-1 $251 $252 $7 $-1 $253 reversed single T -1.8 -1.8 0 1.8 1.8 8.5 F #
+loop $-1 -1 -1 $-1 $254 $255 $188 T -4.4000000000000004 -4.4000000000000004 8.5 4.4000000000000004 4.4000000000000004 8.5 unknown #
+cone-surface $-1 -1 -1 $-1 0 0 9 0 0 1 4.4000000000000004 0 0 1 I I 0 1 4.4000000000000004 forward I I I I #
+loop $-1 -1 -1 $-1 $-1 $256 $165 T -1.8 -1.8 8.5 1.8 1.8 8.5 unknown #
+coedge $-1 -1 -1 $-1 $219 $219 $255 $257 reversed $189 $-1 #
+coedge $-1 -1 -1 $-1 $220 $220 $192 $221 reversed $258 $-1 #
+edge $259 -1 -1 $-1 $260 0 $260 6.2831853071795862 $220 $261 forward @7 unknown T -1.3 -1.3 9.5 1.3 1.3 9.5 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $193 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 288 #
+vertex $262 -1 -1 $-1 $193 $263 #
+ellipse-curve $-1 -1 -1 $-1 0 0 2 0 0 -1 1.3 0 0 1 I I #
+loop $-1 -1 -1 $-1 $-1 $235 $181 T -7.5 -7 10 7.5 7.5 10 unknown #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $196 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 300 #
+point $-1 -1 -1 $-1 0.75 0 10 #
+loop $-1 -1 -1 $-1 $-1 $233 $201 T -7.5 -7 0 7.5 7.5 0 unknown #
+coedge $-1 -1 -1 $-1 $229 $229 $264 $265 forward $200 $-1 #
+fctd_mark-eye-attrib $-1 -1 $266 $-1 $201 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 #
+plane-surface $-1 -1 -1 $-1 0 0 0 0 0 -1 -1 0 0 forward_v I I I I #
+coedge $-1 -1 -1 $-1 $205 $204 $267 $268 reversed $146 $-1 #
+coedge $-1 -1 -1 $-1 $269 $269 $204 $234 forward $228 $-1 #
+edge $270 -1 -1 $-1 $271 -2.6925824035672519 $241 2.6925824035672519 $233 $272 forward @7 unknown T -2.6925824035672519 -7 0 2.6925824035672519 -7 0 #
+coedge $-1 -1 -1 $-1 $273 $273 $205 $236 forward $225 $-1 #
+edge $274 -1 -1 $-1 $242 -2.6925824035672519 $275 2.6925824035672519 $235 $276 forward @7 unknown T -2.6925824035672519 -7 10 2.6925824035672519 -7 10 #
+coedge $-1 -1 -1 $-1 $267 $206 $273 $277 reversed $239 $-1 #
+coedge $-1 -1 -1 $-1 $206 $267 $269 $278 reversed $239 $-1 #
+loop $-1 -1 -1 $-1 $-1 $206 $210 T -7.5 -7 0 7.5 7.5 10 unknown #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $207 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 127 #
+vertex $279 -1 -1 $-1 $278 $280 #
+vertex $281 -1 -1 $-1 $207 $282 #
+straight-curve $-1 -1 -1 $-1 -2.6925824035672519 -7 5 0 0 1 I I #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $208 $147 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 126 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $283 $209 $181 2 1 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @18 GPC_MATERIAL_INDEX 2 #
+fctd_mark-eye-attrib $-1 -1 $284 $-1 $210 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 #
+cone-surface $-1 -1 -1 $-1 0 0 5 0 0 1 7.5 0 0 1 I I 0 1 7.5 forward I I I I #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $213 $165 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 276 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $285 $214 $188 2 1 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @18 GPC_MATERIAL_INDEX 2 #
+fctd_mark-eye-attrib $-1 -1 $286 $-1 $215 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 #
+face $287 -1 -1 $-1 $147 $258 $7 $-1 $288 reversed single T -4.4000000000000004 -4.4000000000000004 9.5 4.4000000000000004 4.4000000000000004 9.5 F #
+loop $-1 -1 -1 $-1 $289 $290 $215 T -1.8 -1.8 8.5 1.8 1.8 8.5 unknown #
+cone-surface $-1 -1 -1 $-1 0 0 4.75 0 0 1 1.8 0 0 1 I I 0 1 1.8 forward I I I I #
+loop $-1 -1 -1 $-1 $-1 $291 $188 T -4.4000000000000004 -4.4000000000000004 9.5 4.4000000000000004 4.4000000000000004 9.5 unknown #
+coedge $-1 -1 -1 $-1 $255 $255 $219 $257 forward $216 $-1 #
+coedge $-1 -1 -1 $-1 $256 $256 $290 $292 forward $218 $-1 #
+edge $293 -1 -1 $-1 $294 0 $294 6.2831853071795862 $219 $295 forward @7 unknown T -4.4000000000000004 -4.4000000000000004 8.5 4.4000000000000004 4.4000000000000004 8.5 #
+loop $-1 -1 -1 $-1 $296 $220 $251 T -1.3 -1.3 9.5 1.3 1.3 9.5 unknown #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $221 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 289 #
+vertex $297 -1 -1 $-1 $221 $298 #
+ellipse-curve $-1 -1 -1 $-1 0 0 9.5 -0 -0 -1 1.3 0 0 1 I I #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $223 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 301 #
+point $-1 -1 -1 $-1 1.3 0 2 #
+coedge $-1 -1 -1 $-1 $264 $264 $229 $265 reversed $289 $-1 #
+edge $299 -1 -1 $-1 $300 0 $300 6.2831853071795862 $229 $301 forward @7 unknown T -1.8 -1.8 0 1.8 1.8 0 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $302 $230 $201 2 1 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @18 GPC_MATERIAL_INDEX 2 #
+coedge $-1 -1 -1 $-1 $238 $237 $232 $268 forward $239 $-1 #
+edge $303 -1 -1 $-1 $275 -5 $271 5 $267 $304 forward @7 unknown T 2.6925824035672519 -7 0 2.6925824035672519 -7 10 #
+coedge $-1 -1 -1 $-1 $233 $233 $238 $278 forward $228 $-1 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $234 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 128 #
+vertex $305 -1 -1 $-1 $268 $306 #
+straight-curve $-1 -1 -1 $-1 0 -7 0 -1 -0 -0 I I #
+coedge $-1 -1 -1 $-1 $235 $235 $237 $277 forward $225 $-1 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $236 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 130 #
+vertex $307 -1 -1 $-1 $277 $308 #
+straight-curve $-1 -1 -1 $-1 0 -7 10 1 0 0 I I #
+edge $309 -1 -1 $-1 $275 -1.2035883062370596 $242 4.3451809598268527 $273 $310 forward @7 unknown T -7.5 -7 10 7.5 7.5 10 #
+edge $311 -1 -1 $-1 $241 1.9380043473527335 $271 7.4867736134166458 $269 $312 forward @7 unknown T -7.5 -7 0 7.5 7.5 0 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $241 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 132 #
+point $-1 -1 -1 $-1 -2.6925824035672519 -7 0 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $242 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 131 #
+point $-1 -1 -1 $-1 -2.6925824035672519 -7 10 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $245 $181 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 9 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $313 $246 $210 2 1 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @18 GPC_MATERIAL_INDEX 2 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $249 $188 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 277 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $314 $250 $215 2 1 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @18 GPC_MATERIAL_INDEX 2 #
+fctd_mark-eye-attrib $-1 -1 $315 $-1 $251 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 #
+plane-surface $-1 -1 -1 $-1 0 0 9.5 0 0 1 1 0 0 forward_v I I I I #
+loop $-1 -1 -1 $-1 $-1 $264 $215 T -1.8 -1.8 0 1.8 1.8 0 unknown #
+coedge $-1 -1 -1 $-1 $290 $290 $256 $292 reversed $252 $-1 #
+coedge $-1 -1 -1 $-1 $291 $291 $316 $317 forward $254 $-1 #
+edge $318 -1 -1 $-1 $319 -3.1415926535897931 $319 3.1415926535897931 $290 $320 forward @7 unknown T -1.8 -1.8 8.5 1.8 1.8 8.5 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $257 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 290 #
+vertex $321 -1 -1 $-1 $257 $322 #
+ellipse-curve $-1 -1 -1 $-1 0 0 8.5 0 0 -1 4.4000000000000004 0 0 1 I I #
+loop $-1 -1 -1 $-1 $-1 $316 $251 T -4.4000000000000004 -4.4000000000000004 9.5 4.4000000000000004 4.4000000000000004 9.5 unknown #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $260 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 302 #
+point $-1 -1 -1 $-1 1.3 0 9.5 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $265 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 293 #
+vertex $323 -1 -1 $-1 $265 $324 #
+ellipse-curve $-1 -1 -1 $-1 0 0 0 0 0 1 1.8 0 0 1 I I #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $266 $201 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 8 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $268 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 129 #
+straight-curve $-1 -1 -1 $-1 2.6925824035672519 -7 5 -0 -0 -1 I I #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $271 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 133 #
+point $-1 -1 -1 $-1 2.6925824035672519 -7 0 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $275 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 134 #
+point $-1 -1 -1 $-1 2.6925824035672519 -7 10 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $277 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 11 #
+ellipse-curve $-1 -1 -1 $-1 0 0 10 0 0 1 7.5 0 0 1 I I #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $278 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 10 #
+ellipse-curve $-1 -1 -1 $-1 0 0 0 0 0 -1 7.5 0 0 1 I I #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $284 $210 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 7 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $286 $215 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 278 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $325 $287 $251 2 1 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @18 GPC_MATERIAL_INDEX 2 #
+coedge $-1 -1 -1 $-1 $316 $316 $291 $317 reversed $296 $-1 #
+edge $326 -1 -1 $-1 $327 0 $327 6.2831853071795862 $316 $328 forward @7 unknown T -4.4000000000000004 -4.4000000000000004 9.5 4.4000000000000004 4.4000000000000004 9.5 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $292 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 291 #
+vertex $329 -1 -1 $-1 $292 $330 #
+ellipse-curve $-1 -1 -1 $-1 0 0 8.5 0 0 -1 1.8 0 0 1 I I #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $294 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 303 #
+point $-1 -1 -1 $-1 4.4000000000000004 0 8.5 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $300 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 306 #
+point $-1 -1 -1 $-1 1.8 0 0 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $315 $251 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 279 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $317 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 292 #
+vertex $331 -1 -1 $-1 $317 $332 #
+ellipse-curve $-1 -1 -1 $-1 0 0 9.5 0 0 1 4.4000000000000004 0 0 1 I I #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $319 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 304 #
+point $-1 -1 -1 $-1 -1.8 2.2043642384652353e-16 8.5 #
+integer_attrib-name_attrib-gen-attrib $-1 -1 $-1 $-1 $327 2 3 2 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 @4 M_id 305 #
+point $-1 -1 -1 $-1 4.4000000000000004 0 9.5 #
+End-of-ACIS-data 

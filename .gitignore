@@ -1,0 +1,6 @@
+# Local Visual Studio & SDK example build/run outputs
+.vs/
+*.user
+*.suo
+TianShuMesh_2026_R1_SDK/examples/build/
+TianShuMesh_2026_R1_SDK/examples/output/

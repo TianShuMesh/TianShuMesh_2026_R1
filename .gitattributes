@@ -1,0 +1,23 @@
+* text=auto
+.gitattributes text eol=lf
+.gitignore text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.sln text eol=lf
+*.vcxproj text eol=lf
+
+# Track >100 MB release packages and slide decks via Git LFS
+*.exe filter=lfs diff=lfs merge=lfs -text
+*.pptx filter=lfs diff=lfs merge=lfs -text
+
+# Preserve exact bytes of SDK headers, sources, configs, models, and binaries
+*.h -text
+*.hpp -text
+*.cpp -text
+*.ini binary
+*.sat -text
+*.vtu -text
+*.dll binary
+*.lib binary
+*.pdf binary
+*.png binary
