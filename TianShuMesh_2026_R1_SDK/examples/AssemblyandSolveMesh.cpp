@@ -1,14 +1,12 @@
-// Copyright (c) 2026, 电子科技大学，大型电磁工业软件教育部重点实验室
-// 保留所有权利。
-// All rights reserved.
+// 版权所有 (c) 2026 大型电磁工业软件教育部重点实验室，保留所有权利。
+// Copyright (c) 2026 大型电磁工业软件教育部重点实验室. All rights reserved.
 
 /**
- * @file AssemblyandSolveMesh.cpp
  * @brief 装配体属性传递与求解网格导出示例：演示双体相交装配体非流形虚拟拓扑构建、原始 ACIS 体/面索引到虚拟几何层的材料与端口/导体边界属性传递、先验自适应剖分，以及面向电磁求解器的四面体材料数组与表面边界数组提取和 VTU 导出。
  * Assembly attribute transfer and solver mesh export example: demonstrates non-manifold virtual topology creation on an intersecting two-body assembly, material and port/conductor boundary propagation from original ACIS body/face indices to virtual geometry, a priori adaptive meshing, and solver-ready volume material / surface boundary array extraction with VTU export.
- * @author 大型电磁工业软件教育部重点实验室
  */
 
+#include <algorithm>
 #include <cstring>
 #include <filesystem>
 #include <iostream>
@@ -16,7 +14,17 @@
 #include <set>
 #include <stdexcept>
 #include <string>
+#include <string_view>
+#include <system_error>
 #include <vector>
+
+#include <windows.h>
+#include <shlwapi.h>
+#include <wrl/client.h>
+#include <xmllite.h>
+
+#pragma comment(lib, "shlwapi.lib")
+#pragma comment(lib, "xmllite.lib")
 
 #include "ComLogger.h"
 #include "ComVtkWriter.h"
@@ -59,6 +67,58 @@ static void Check(bool ok, const char *msg)
     if (!ok) throw std::runtime_error(msg);
 }
 
+static std::filesystem::path PathFromUtf8(const std::string &text)
+{
+    return std::filesystem::path(std::u8string(text.begin(), text.end()));
+}
+
+static std::string PathToUtf8(const std::filesystem::path &path)
+{
+    const auto bytes = path.generic_u8string();
+    return std::string(bytes.begin(), bytes.end());
+}
+
+static void CheckVtu(const std::filesystem::path &file, int points, int cells)
+{
+    Check(std::filesystem::is_regular_file(file) && std::filesystem::file_size(file) > 0, "Missing or empty VTU.");
+    Microsoft::WRL::ComPtr<IStream> stream;
+    Microsoft::WRL::ComPtr<IXmlReader> reader;
+    Check(SUCCEEDED(SHCreateStreamOnFileW(file.c_str(), STGM_READ | STGM_SHARE_DENY_WRITE, &stream)) &&
+              SUCCEEDED(CreateXmlReader(IID_PPV_ARGS(&reader), nullptr)) &&
+              SUCCEEDED(reader->SetInput(stream.Get())), "Cannot open VTU XML.");
+
+    auto attributeEquals = [&](const wchar_t *name, std::wstring_view expected) {
+        const wchar_t *value = nullptr;
+        if (reader->MoveToAttributeByName(name, nullptr) != S_OK) return false;
+        const bool matches = reader->GetValue(&value, nullptr) == S_OK && expected == value;
+        reader->MoveToElement();
+        return matches;
+    };
+    bool grid = false, piece = false, hasPoints = false, hasCells = false;
+    XmlNodeType type;
+    HRESULT status;
+    while ((status = reader->Read(&type)) == S_OK)
+    {
+        if (type != XmlNodeType_Element) continue;
+        const wchar_t *name = nullptr;
+        UINT depth = 0;
+        Check(reader->GetLocalName(&name, nullptr) == S_OK && reader->GetDepth(&depth) == S_OK, "Invalid VTU element.");
+        const std::wstring_view tag(name);
+        if (depth == 0)
+            Check(tag == L"VTKFile" && attributeEquals(L"type", L"UnstructuredGrid"), "Invalid VTU root.");
+        else if (depth == 1 && tag == L"UnstructuredGrid")
+            grid = true;
+        else if (depth == 2 && grid && tag == L"Piece")
+            piece = attributeEquals(L"NumberOfPoints", std::to_wstring(points)) &&
+                    attributeEquals(L"NumberOfCells", std::to_wstring(cells));
+        else if (depth == 3 && piece && tag == L"Points")
+            hasPoints = true;
+        else if (depth == 3 && piece && tag == L"Cells")
+            hasCells = true;
+    }
+    Check(status == S_FALSE && piece && hasPoints && hasCells, "Incomplete VTU or unexpected mesh counts.");
+}
+
 // 导出指定实体类别（边/面/体）的 VTU 网格文件。
 // Export a VTU mesh file for the requested entity class (edge, face, or volume region).
 static void ExportVtu(EMesh *mesh, const char *name, EMEntityClassType type)
@@ -86,7 +146,8 @@ static void SetHigherPriorityIntAttribute(EGEntity *entity, const std::string &a
     int numAtts = -1;
     // 判断实体上是否已存在目标整型属性。
     // Check whether the target integer attribute already exists on the entity.
-    EGEntityGetEntityIntAtrributNUm(entity, attrName, numAtts);
+    Check(EGEntityGetEntityIntAtrributNUm(entity, attrName, numAtts) == 0 && (numAtts == 0 || numAtts == 1),
+          "Invalid entity integer attribute count.");
     if (numAtts == 0)
     {
         Check(EGEntitySetEntityIntAtrribut(entity, attrName, value) == 0, "Cannot set entity integer attribute.");
@@ -94,10 +155,11 @@ static void SetHigherPriorityIntAttribute(EGEntity *entity, const std::string &a
     else if (numAtts == 1)
     {
         std::vector<int> existing;
-        EGEntityGetEntityIntAtrribut(entity, attrName, existing);
+        Check(EGEntityGetEntityIntAtrribut(entity, attrName, existing) == 0 && existing.size() == 1,
+              "Cannot read entity integer attribute.");
         // 比较已有属性与当前候选属性的优先级。
         // Compare priorities of the existing and candidate attribute values.
-        if (!existing.empty() && existing[0] < value)
+        if (existing[0] < value)
         {
             Check(EGEntityRemoveEntityIntAtrribut(entity, attrName) == 0, "Cannot remove entity integer attribute.");
             Check(EGEntitySetEntityIntAtrribut(entity, attrName, value) == 0, "Cannot update entity integer attribute.");
@@ -157,7 +219,8 @@ int main()
 
     try
     {
-        std::filesystem::create_directories(OutDir);
+        const auto outputDir = PathFromUtf8(OutDir);
+        std::filesystem::create_directories(outputDir);
         Check(model && mesh && attr && edge && surf && surfDA && vol && opti, "Cannot create SDK objects.");
 
         // 1. 启动天枢 ACIS 会话并读入装配体 SAT 构建非流形虚拟几何层。
@@ -269,8 +332,9 @@ int main()
         {
             (void)regionId;
             std::vector<int> intAtrribut;
-            EGEntityGetEntityIntAtrribut(EGRegionAsEntity(regionPtr), "MaterialIndex", intAtrribut);
-            if (!intAtrribut.empty() && intAtrribut[0] > metalMaterialThreshold)
+            Check(EGEntityGetEntityIntAtrribut(EGRegionAsEntity(regionPtr), "MaterialIndex", intAtrribut) == 0 &&
+                      !intAtrribut.empty(), "Missing MaterialIndex on the region.");
+            if (intAtrribut[0] > metalMaterialThreshold)
             {
                 std::vector<EGFace *> listRegionFace;
                 EGEntityGetFaceFromEG(model, regionPtr, listRegionFace);
@@ -295,7 +359,8 @@ int main()
                 std::vector<EGRegion *> listFaceRegion;
                 EGEntityGetRegionFromEG(model, facePtr, listFaceRegion);
                 int numAtts = -1;
-                EGEntityGetEntityIntAtrributNUm(EGFaceAsEntity(facePtr), "boundaryIndex", numAtts);
+                Check(EGEntityGetEntityIntAtrributNUm(EGFaceAsEntity(facePtr), "boundaryIndex", numAtts) == 0,
+                      "Cannot query boundaryIndex count.");
                 if (numAtts == 0)
                 {
                     const int bcId = (listFaceRegion.size() == 1) ? defaultPecBcId : interiorBcId;
@@ -433,6 +498,7 @@ int main()
 
         std::vector<EMRegion *> tRegionList;
         EMeshGetRegionList(mesh, tRegionList);
+        Check(tRegionList.size() == static_cast<std::size_t>(tetraCnt_), "Region list size mismatch.");
         for (EMRegion *regPtr : tRegionList)
         {
             EMEntitySetUserID(regPtr, -1);
@@ -461,48 +527,48 @@ int main()
             }
         }
 
-        // 遍历每个虚拟几何面，将面上的边界编号反写到相邻四面体对应的局部面槽位。
-        // Traverse every virtual face and map its boundary tag onto the opposite-vertex local face slot of the adjacent tetrahedron.
+        // 共享面两侧的对顶点局部编号可能不同，须分别计算。
+        // The two tetrahedra sharing a face can have different local indices for the opposite vertex.
         std::vector<EMFace *> tFaceList;
         EMeshGetFaceList(mesh, tFaceList);
         for (auto &[faceId, facePtr] : faceMap)
         {
             (void)faceId;
             std::vector<int> intAtrribut;
-            EGEntityGetEntityIntAtrribut(EGFaceAsEntity(facePtr), "boundaryIndex", intAtrribut);
-            Check(!intAtrribut.empty(), "Missing boundaryIndex attribute on virtual face.");
+            Check(EGEntityGetEntityIntAtrribut(EGFaceAsEntity(facePtr), "boundaryIndex", intAtrribut) == 0 &&
+                      !intAtrribut.empty(), "Missing boundaryIndex attribute on virtual face.");
 
             std::vector<int> tFaceIDFromEM;
             EGEntityGetFaceFromEM(facePtr, tFaceIDFromEM);
             for (int emFaceId : tFaceIDFromEM)
             {
-                ComboToInt    tRegionID;
+                Check(emFaceId >= 0 && static_cast<std::size_t>(emFaceId) < tFaceList.size(), "Invalid mesh face index.");
+                const auto *face = tFaceList[static_cast<std::size_t>(emFaceId)];
+                ComboToInt tRegionID;
                 ComboThreeInt tVertexIDFace;
-                ComboFourInt  tVertexIDRegion;
-                EMEntityGetFaceRegionID(tFaceList[static_cast<std::size_t>(emFaceId)], tRegionID);
-                int regionUserID = -1;
-                EMEntityGetUserID(tRegionList[static_cast<std::size_t>(tRegionID.value_[0])], regionUserID);
-                EMEntityGetFaceVertexID(tFaceList[static_cast<std::size_t>(emFaceId)], tVertexIDFace);
-                EMEntityGetRegionVertexID(tRegionList[static_cast<std::size_t>(tRegionID.value_[0])], tVertexIDRegion);
-
-                // 找到该三角面在四面体中的局部面号（以该面所对顶点的局部编号 0..3 表示）。
-                // Identify the local face index (0..3) of the tetrahedron as the local index of its opposite vertex.
-                for (int localCorner = 0; localCorner < 4; ++localCorner)
+                EMEntityGetFaceRegionID(face, tRegionID);
+                EMEntityGetFaceVertexID(face, tVertexIDFace);
+                for (int regionId : tRegionID.value_)
                 {
-                    int faceCorner = 0;
-                    for (; faceCorner < 3; ++faceCorner)
+                    if (regionId < 0) continue;
+                    Check(static_cast<std::size_t>(regionId) < tRegionList.size(), "Invalid adjacent region index.");
+                    const auto *region = tRegionList[static_cast<std::size_t>(regionId)];
+                    int regionUserID = -1;
+                    EMEntityGetUserID(region, regionUserID);
+                    Check(regionUserID >= 0 && regionUserID < tetraCnt_, "Invalid adjacent region user ID.");
+                    ComboFourInt tVertexIDRegion;
+                    EMEntityGetRegionVertexID(region, tVertexIDRegion);
+                    int opposite = -1;
+                    for (int corner = 0; corner < 4; ++corner)
                     {
-                        // 若四面体的第 localCorner 个顶点位于该三角面上，则终止循环并检查下一个顶点。
-                        // If tetrahedron vertex localCorner lies on this triangle, stop and test the next vertex.
-                        if (tVertexIDFace.value_[faceCorner] == tVertexIDRegion.value_[localCorner])
-                            break;
+                        if (std::ranges::find(tVertexIDFace.value_, tVertexIDRegion.value_[corner]) == std::end(tVertexIDFace.value_))
+                        {
+                            Check(opposite < 0, "Triangle does not belong to the adjacent region.");
+                            opposite = corner;
+                        }
                     }
-                    // 若第 localCorner 个顶点不在该三角面上，则其局部编号即为该面的局部编号。
-                    // If vertex localCorner is absent from the triangle, its local index identifies this face.
-                    if (faceCorner == 3)
-                    {
-                        tetraFaceBc_[4 * regionUserID + localCorner] = intAtrribut[0];
-                    }
+                    Check(opposite >= 0, "Missing opposite vertex.");
+                    tetraFaceBc_[4 * regionUserID + opposite] = intAtrribut[0];
                 }
             }
         }
@@ -515,15 +581,16 @@ int main()
         {
             (void)regionId;
             std::vector<int> indexValue;
-            EGEntityGetEntityIntAtrribut(EGRegionAsEntity(regionPtr), "MaterialIndex", indexValue);
-            Check(!indexValue.empty(), "Missing MaterialIndex attribute on virtual region.");
+            Check(EGEntityGetEntityIntAtrribut(EGRegionAsEntity(regionPtr), "MaterialIndex", indexValue) == 0 &&
+                      !indexValue.empty(), "Missing MaterialIndex attribute on virtual region.");
 
             std::vector<int> tRegionIDFromEM;
             EGEntityGetRegionFromEM(regionPtr, tRegionIDFromEM);
-            int regionUserID = -1;
             for (int emRegionId : tRegionIDFromEM)
             {
-                EMEntityGetUserID(tRegionList[static_cast<std::size_t>(emRegionId)], regionUserID);
+                int regionUserID = -1;
+                EMEntityGetUserID(tRegionList.at(static_cast<std::size_t>(emRegionId)), regionUserID);
+                Check(regionUserID >= 0 && regionUserID < tetraCnt_, "Invalid material region user ID.");
                 tetraMaterial_[regionUserID] = indexValue.front();
             }
         }
@@ -540,15 +607,15 @@ int main()
         {
             (void)faceId;
             std::vector<int> intAtrribut;
-            EGEntityGetEntityIntAtrribut(EGFaceAsEntity(facePtr), "boundaryIndex", intAtrribut);
-            Check(!intAtrribut.empty(), "Missing boundaryIndex attribute during surface extraction.");
+            Check(EGEntityGetEntityIntAtrribut(EGFaceAsEntity(facePtr), "boundaryIndex", intAtrribut) == 0 &&
+                      !intAtrribut.empty(), "Missing boundaryIndex attribute during surface extraction.");
 
             std::vector<int> tFaceIDFromEM;
             EGEntityGetFaceFromEM(facePtr, tFaceIDFromEM);
             for (int emFaceId : tFaceIDFromEM)
             {
                 ComboThreeInt tVertexIDFace;
-                EMEntityGetFaceVertexID(tFaceList[static_cast<std::size_t>(emFaceId)], tVertexIDFace);
+                EMEntityGetFaceVertexID(tFaceList.at(static_cast<std::size_t>(emFaceId)), tVertexIDFace);
                 faceOldNode.push_back(tVertexIDFace.value_[0]);
                 faceOldNode.push_back(tVertexIDFace.value_[1]);
                 faceOldNode.push_back(tVertexIDFace.value_[2]);
@@ -601,18 +668,59 @@ int main()
 
         // 9. 通过 CommonSupport 内置 MeshVtkWriter 导出带材料编号的四面体网格与带边界编号的三角面网格。
         // 9. Export material-tagged tetrahedra and boundary-tagged surface triangles via MeshVtkWriter in CommonSupport.
-        const std::string materialFilePrefix = (std::filesystem::path(OutDir) / "AssemblyandSolveMesh_Material").generic_string();
-        MeshVtkWriter materialWriter;
-        materialWriter.WriteMeshMaterial(materialFilePrefix, nodeCnt_, tetraCnt_, nodeCord_, tetraNodeArray_, tetraMaterial_);
+        namespace fs = std::filesystem;
+        const auto materialFile = outputDir / L"AssemblyandSolveMesh_Material.vtu";
+        const auto boundaryFile = outputDir / L"AssemblyandSolveMesh_Boundary.vtu";
+        const auto materialTmp = fs::path(materialFile).replace_extension(L".tmp.vtu");
+        const auto boundaryTmp = fs::path(boundaryFile).replace_extension(L".tmp.vtu");
+        const auto materialBak = fs::path(materialFile).replace_extension(L".bak.vtu");
+        const auto boundaryBak = fs::path(boundaryFile).replace_extension(L".bak.vtu");
+        bool materialSaved = false, boundarySaved = false, materialMoved = false;
+        std::error_code ec;
+        try
+        {
+            fs::remove(materialTmp);
+            fs::remove(boundaryTmp);
+            fs::remove(materialBak);
+            fs::remove(boundaryBak);
 
-        const std::string boundaryFilePrefix = (std::filesystem::path(OutDir) / "AssemblyandSolveMesh_Boundary").generic_string();
-        MeshVtkWriter boundaryWriter;
-        boundaryWriter.writeTriUg(boundaryFilePrefix, vertexNum_, faceNodeCoord_, faceNum_, faceNode_, faceBoundary_);
+            const auto materialPrefix = PathToUtf8(outputDir / materialTmp.stem());
+            const auto boundaryPrefix = PathToUtf8(outputDir / boundaryTmp.stem());
+            MeshVtkWriter writer;
+            writer.WriteMeshMaterial(materialPrefix, nodeCnt_, tetraCnt_, nodeCord_, tetraNodeArray_, tetraMaterial_);
+            writer.writeTriUg(boundaryPrefix, vertexNum_, faceNodeCoord_, faceNum_, faceNode_, faceBoundary_);
+            CheckVtu(materialTmp, nodeCnt_, tetraCnt_);
+            CheckVtu(boundaryTmp, vertexNum_, faceNum_);
+
+            const auto backup = [](const fs::path &file, const fs::path &bak) {
+                if (!fs::is_regular_file(file)) return false;
+                fs::rename(file, bak);
+                return true;
+            };
+            materialSaved = backup(materialFile, materialBak);
+            fs::rename(materialTmp, materialFile);
+            materialMoved = true;
+            boundarySaved = backup(boundaryFile, boundaryBak);
+            fs::rename(boundaryTmp, boundaryFile);
+        }
+        catch (...)
+        {
+            std::error_code materialError, boundaryError;
+            if (boundarySaved) fs::rename(boundaryBak, boundaryFile, boundaryError);
+            if (materialSaved) fs::rename(materialBak, materialFile, materialError);
+            else if (materialMoved) fs::remove(materialFile, materialError);
+            fs::remove(materialTmp, ec);
+            fs::remove(boundaryTmp, ec);
+            if (materialError || boundaryError) std::cerr << "VTU rollback failed. Check the output directory.\n";
+            throw;
+        }
+        fs::remove(materialBak, ec);
+        fs::remove(boundaryBak, ec);
 
         std::cout << "5. Solver mesh extracted: " << nodeCnt_ << " volume nodes, " << tetraCnt_
                   << " tetrahedra; " << vertexNum_ << " surface nodes, " << faceNum_ << " boundary triangles\n"
-                  << "   - " << materialFilePrefix << ".vtu\n"
-                  << "   - " << boundaryFilePrefix << ".vtu\n";
+                  << "   - " << PathToUtf8(materialFile) << '\n'
+                  << "   - " << PathToUtf8(boundaryFile) << '\n';
         result = 0;
     }
     catch (const std::exception &e) { std::cerr << "Error: " << e.what() << '\n'; }
@@ -637,7 +745,12 @@ int main()
     if (attr)   EMeshAttributeDelete(attr);
     if (mesh)   EMeshDelete(mesh);
     try { EMeshAttributeCleanupParallel(); } catch (...) { result = 1; }
-    if (model)  EModelDelete(model);
+    if (model) EModelDelete(model);
+    if (model != nullptr)
+    {
+        std::cerr << "EModelDelete failed to release the model.\n";
+        result = 1;
+    }
     if (acisInitialized && EModelTerminationACIS(&logger) != 0) result = 1;
     return result;
 }

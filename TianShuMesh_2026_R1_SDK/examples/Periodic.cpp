@@ -1,12 +1,9 @@
-// Copyright (c) 2026, 电子科技大学，大型电磁工业软件教育部重点实验室
-// 保留所有权利。
-// All rights reserved.
+// 版权所有 (c) 2026 大型电磁工业软件教育部重点实验室，保留所有权利。
+// Copyright (c) 2026 大型电磁工业软件教育部重点实验室. All rights reserved.
 
 /**
- * @file Periodic.cpp
  * @brief 复杂周期匹配网格生成示例：针对四区域非流形多层电磁周期单元胞，演示多对 X/Y 耦合周期面自动发现、外部编号重映射与几何方案预解析、周期约束准备与诊断捕获、双曲面引擎与同步面优化、边界保形体剖分与周期保护体优化、内存逐节点/逐三角形残差校验及统一 VTU + 周期侧车导出。
  * Complex periodic matching meshing example on a four-region non-manifold multilayer EM periodic unit cell, demonstrating automatic discovery of coupled X/Y periodic face pairs, external-ID remapping and geometry-plan pre-resolution, periodic constraint preparation and diagnostics handling, dual surface engines with synchronized surface optimization, boundary-conforming volume meshing with periodic-preserving volume optimization, in-memory per-node/per-triangle residual verification, and unified VTU + periodic sidecar export.
- * @author 大型电磁工业软件教育部重点实验室
  */
 
 #include <algorithm>
@@ -72,6 +69,17 @@ const std::string PeriodicRequestId = "tianshu-sdk-periodic-unit-cell";
 static void Check(bool ok, const char *msg)
 {
     if (!ok) throw std::runtime_error(msg);
+}
+
+static std::filesystem::path PathFromUtf8(const std::string &text)
+{
+    return std::filesystem::path(std::u8string(text.begin(), text.end()));
+}
+
+static std::string PathToUtf8(const std::filesystem::path &path)
+{
+    const auto bytes = path.generic_u8string();
+    return std::string(bytes.begin(), bytes.end());
 }
 
 // 格式化结构化周期错误列表，便于快速定位配置、几何或拓扑冲突原因。
@@ -255,8 +263,9 @@ static void VerifyPeriodicMeshMapsInMemory(EMesh *mesh, std::size_t expectedPair
 {
     std::vector<PeriodicMeshMap> maps;
     std::vector<PeriodicMeshError> errors;
-    Check(EMeshGetPeriodicMeshMaps(mesh, maps, errors) == 0,
-          ("EMeshGetPeriodicMeshMaps failed: " + FormatPeriodicErrors(errors)).c_str());
+    const int mapStatus = EMeshGetPeriodicMeshMaps(mesh, maps, errors);
+    if (mapStatus != 0)
+        throw std::runtime_error("EMeshGetPeriodicMeshMaps failed: " + FormatPeriodicErrors(errors));
     Check(maps.size() == expectedPairCount, "Published periodic map count does not match prepared pair count.");
 
     const std::size_t rawFaceCount = EMeshGetRawFaceCount(mesh);
@@ -371,7 +380,8 @@ int main()
 
     try
     {
-        std::filesystem::create_directories(OutDir);
+        const auto outputDir = PathFromUtf8(OutDir);
+        std::filesystem::create_directories(outputDir);
         Check(model && mesh && attr && edge && surf && surfDA && vol && opti, "Cannot create SDK objects.");
 
         // 1. 启动天枢 ACIS 会话并从 SAT 构建四区域非流形虚拟几何拓扑。
@@ -400,14 +410,16 @@ int main()
         // Remap persistent external face IDs into current non-manifold EGFace IDs via EModelRemapPeriodicFaces.
         std::vector<PeriodicFaceMatch> currentPairs;
         std::vector<PeriodicMeshError> resolveErrors;
-        Check(EModelRemapPeriodicFaces(model, externalRequests, externalToCurrentFaceIDs, currentPairs, resolveErrors) == 0,
-              ("EModelRemapPeriodicFaces failed: " + FormatPeriodicErrors(resolveErrors)).c_str());
+        const int remapStatus = EModelRemapPeriodicFaces(model, externalRequests, externalToCurrentFaceIDs, currentPairs, resolveErrors);
+        if (remapStatus != 0)
+            throw std::runtime_error("EModelRemapPeriodicFaces failed: " + FormatPeriodicErrors(resolveErrors));
 
         // 显式预解析几何方案，提前验证裁剪几何、周期变换正交性与多对约束图一致性。
         // Pre-resolve the geometric plan to verify trimmed geometry, transform isometry, and multi-pair constraint compatibility.
         PeriodicGeometryPlan resolvedPlan;
-        Check(EModelResolvePeriodicFaces(model, currentPairs, resolvedPlan, resolveErrors) == 0,
-              ("EModelResolvePeriodicFaces failed: " + FormatPeriodicErrors(resolveErrors)).c_str());
+        const int resolveStatus = EModelResolvePeriodicFaces(model, currentPairs, resolvedPlan, resolveErrors);
+        if (resolveStatus != 0)
+            throw std::runtime_error("EModelResolvePeriodicFaces failed: " + FormatPeriodicErrors(resolveErrors));
         std::cout << "2. Resolved periodic CAD plan: " << resolvedPlan.pairs.size() << " face pairs, "
                   << resolvedPlan.vertices.size() << " coupled vertices, "
                   << resolvedPlan.edges.size() << " coupled edges, "
@@ -499,7 +511,7 @@ int main()
         // 7. 使用统一导出接口 EMeshExportMesh 同时写出 Periodic.vtu 与带文件编号对照表的 Periodic.periodic.json。
         // 7. Use the unified EMeshExportMesh entry point to emit both Periodic.vtu and Periodic.periodic.json with file-index lookup tables.
         MeshIOOptions out;
-        out.meshPath_           = OutDir;
+        out.meshPath_           = PathToUtf8(outputDir);
         out.meshName_           = "Periodic";
         out.outVTK_             = true;
         out.vtkOptions_.xml_    = true;
@@ -519,13 +531,13 @@ int main()
 
         // 另演示单文件原始索引周期 JSON 导出接口（不含外部格式编号对照表，适合自定义求解器直接读取）。
         // Also demonstrate standalone raw-index periodic JSON export (self-contained format without external-format numbering maps, for direct ingestion by a custom solver).
-        const std::string rawPeriodicJson = (std::filesystem::path(OutDir) / "Periodic_raw.json").generic_string();
+        const std::string rawPeriodicJson = PathToUtf8(outputDir / L"Periodic_raw.json");
         Check(EMeshExportPeriodicMesh(mesh, rawPeriodicJson) == 0,
               "Standalone periodic JSON export failed.");
 
         std::cout << "7. Exported:\n"
-                  << "   - " << OutDir << "/Periodic.vtu\n"
-                  << "   - " << OutDir << "/Periodic.periodic.json (requestId=" << PeriodicRequestId << ")\n"
+                  << "   - " << PathToUtf8(outputDir / L"Periodic.vtu") << '\n'
+                  << "   - " << PathToUtf8(outputDir / L"Periodic.periodic.json") << " (requestId=" << PeriodicRequestId << ")\n"
                   << "   - " << rawPeriodicJson << '\n';
         result = 0;
     }
@@ -552,7 +564,12 @@ int main()
     if (attr)   EMeshAttributeDelete(attr);
     if (mesh)   EMeshDelete(mesh);
     try { EMeshAttributeCleanupParallel(); } catch (...) { result = 1; }
-    if (model)  EModelDelete(model);
+    if (model) EModelDelete(model);
+    if (model != nullptr)
+    {
+        std::cerr << "EModelDelete failed to release the model.\n";
+        result = 1;
+    }
     if (acisInitialized && EModelTerminationACIS(&logger) != 0) result = 1;
     return result;
 }

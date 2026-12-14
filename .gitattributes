@@ -3,7 +3,7 @@
 .gitignore text eol=lf
 *.md text eol=lf
 *.json text eol=lf
-*.sln text eol=lf
+*.sln text eol=crlf
 *.vcxproj text eol=lf
 
 # Track >100 MB release packages and slide decks via Git LFS

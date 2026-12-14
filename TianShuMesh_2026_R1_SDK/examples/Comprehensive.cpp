@@ -1,12 +1,9 @@
-// Copyright (c) 2026, 电子科技大学，大型电磁工业软件教育部重点实验室
-// 保留所有权利。
-// All rights reserved.
+// 版权所有 (c) 2026 大型电磁工业软件教育部重点实验室，保留所有权利。
+// Copyright (c) 2026 大型电磁工业软件教育部重点实验室. All rights reserved.
 
 /**
- * @file Comprehensive.cpp
  * @brief 全流程综合示例：针对阶梯同轴谐振腔模型，演示 SAT 路径自动修复、非流形虚拟拓扑与属性附着、先验高级自适应尺寸场与局部加密源、双曲面剖分引擎切换、边界保形体剖分及面/体多准则质量优化。
  * Full-pipeline comprehensive example on a stepped coaxial cavity resonator, demonstrating SAT path auto-repair, non-manifold virtual topology and attribute attachment, a priori advanced adaptive sizing with local refinement sources, dual surface engine switching, boundary-conforming volume meshing, and surface/volume quality optimization.
- * @author 大型电磁工业软件教育部重点实验室
  */
 
 #include <cmath>
@@ -51,6 +48,17 @@ const bool UseAdvancingFrontSurface = false;
 static void Check(bool ok, const char *msg)
 {
     if (!ok) throw std::runtime_error(msg);
+}
+
+static std::filesystem::path PathFromUtf8(const std::string &text)
+{
+    return std::filesystem::path(std::u8string(text.begin(), text.end()));
+}
+
+static std::string PathToUtf8(const std::filesystem::path &path)
+{
+    const auto bytes = path.generic_u8string();
+    return std::string(bytes.begin(), bytes.end());
 }
 
 // 查找距离阶梯同轴谐振柱顶部耦合端面（z ≈ 1.65，圆心在原点附近）最近的虚拟几何面 ID。
@@ -125,7 +133,8 @@ int main()
 
     try
     {
-        std::filesystem::create_directories(OutDir);
+        const auto outputDir = PathFromUtf8(OutDir);
+        std::filesystem::create_directories(outputDir);
         Check(model && mesh && attr && edge && surf && surfDA && vol && opti, "Cannot create SDK objects.");
 
         // 1. 启动天枢 ACIS 会话，并调用 EModelRepair 按路径对原始 SAT 执行自动几何清理。
@@ -138,7 +147,7 @@ int main()
         // 指定修复后 SAT 的输出文件名与完整路径（不得覆盖原始输入文件）。
         // Set the output file name and full path for the repaired SAT (must not overwrite the input file).
         const std::string repairedName = "repaired.sat";
-        const std::string repairedPath = (std::filesystem::path(OutDir) / repairedName).generic_string();
+        const std::string repairedPath = PathToUtf8(outputDir / PathFromUtf8(repairedName));
 
         // 选择自动修复预设模式：1=稳定（轻度缺陷），2=增强（中等缺陷），3=激进（默认），-1=自定义。
         // Select automatic repair preset: 1=stable, 2=enhanced, 3=aggressive (default), -1=custom.
@@ -178,12 +187,14 @@ int main()
         // Select the coaxial post cap face and dielectric loading region as attribute and local refinement targets.
         const int targetFaceId   = SelectRefinementFace(faceMap);
         const int targetRegionId = regionMap.rbegin()->first;
-        EGEntitySetEntityIntAtrribut(EGFaceAsEntity(faceMap.at(targetFaceId)), "PortID", 1);
+        Check(EGEntitySetEntityIntAtrribut(EGFaceAsEntity(faceMap.at(targetFaceId)), "PortID", 1) == 0,
+              "Cannot set PortID on the selected face.");
         int materialCode = 10;
         for (const auto &[regionId, regionPtr] : regionMap)
         {
             (void)regionId;
-            EGEntitySetEntityIntAtrribut(EGRegionAsEntity(regionPtr), "MaterialID", materialCode);
+            Check(EGEntitySetEntityIntAtrribut(EGRegionAsEntity(regionPtr), "MaterialID", materialCode) == 0,
+                  "Cannot set MaterialID on the region.");
             materialCode += 10;
         }
         std::cout << "2. Topology: " << regionMap.size() << " region(s), " << faceMap.size()
@@ -308,7 +319,12 @@ int main()
     if (mesh)     EMeshDelete(mesh);
     if (repairer) EMRPublic::EMRDestroyRepairer(repairer);
     try { EMeshAttributeCleanupParallel(); } catch (...) { result = 1; }
-    if (model)    EModelDelete(model);
+    if (model) EModelDelete(model);
+    if (model != nullptr)
+    {
+        std::cerr << "EModelDelete failed to release the model.\n";
+        result = 1;
+    }
     if (acisInitialized && EModelTerminationACIS(&logger) != 0) result = 1;
     return result;
 }

@@ -1,12 +1,9 @@
-// Copyright (c) 2026, 电子科技大学，大型电磁工业软件教育部重点实验室
-// 保留所有权利。
-// All rights reserved.
+// 版权所有 (c) 2026 大型电磁工业软件教育部重点实验室，保留所有权利。
+// Copyright (c) 2026 大型电磁工业软件教育部重点实验室. All rights reserved.
 
 /**
- * @file Simple.cpp
  * @brief 极简入门示例：传入 SAT 路径，完成均匀尺寸边/面/体网格生成并导出 Simple.vtu。
  * Minimal quick-start example: pass a SAT file path to generate uniform edge/surface/volume meshes and export Simple.vtu.
- * @author 大型电磁工业软件教育部重点实验室
  */
 
 #include <filesystem>
@@ -48,6 +45,17 @@ static void Check(bool ok, const char *msg)
     if (!ok) throw std::runtime_error(msg);
 }
 
+static std::filesystem::path PathFromUtf8(const std::string &text)
+{
+    return std::filesystem::path(std::u8string(text.begin(), text.end()));
+}
+
+static std::string PathToUtf8(const std::filesystem::path &path)
+{
+    const auto bytes = path.generic_u8string();
+    return std::string(bytes.begin(), bytes.end());
+}
+
 int main()
 {
     // 创建公共日志对象及各核心模块句柄（均遵循 *New 创建、*Delete 释放）。
@@ -64,7 +72,8 @@ int main()
 
     try
     {
-        std::filesystem::create_directories(OutDir);
+        const auto outputDir = PathFromUtf8(OutDir);
+        std::filesystem::create_directories(outputDir);
         Check(model && mesh && attr && edge && surf && vol, "Cannot create SDK objects.");
 
         // 1. 启动天枢 ACIS 会话，并从 SAT 路径构建非流形虚拟几何拓扑。
@@ -111,7 +120,7 @@ int main()
         MeshIOOptions out;
         // 指定输出目录与不含扩展名的输出文件主名。
         // Specify output directory and base file name (without extension).
-        out.meshPath_ = OutDir;
+        out.meshPath_ = PathToUtf8(outputDir);
         out.meshName_ = "Simple";
         // xml_=true 输出现代 .vtu 格式；binary_=false 输出 ASCII 文本便于排查，大网格建议改为 true。
         // xml_=true writes modern .vtu; binary_=false writes ASCII for inspection (set true for large meshes).
@@ -126,7 +135,7 @@ int main()
         Check(EMeshExportMeshToVTKWithAttribute(mesh, out) == 0, "Cannot export Simple.vtu.");
 
         std::cout << "Tetrahedra: " << EMeshGetRegionCount(mesh)
-                  << "\nOutput: " << OutDir << "/Simple.vtu\n";
+                  << "\nOutput: " << PathToUtf8(outputDir / L"Simple.vtu") << '\n';
         result = 0;
     }
     catch (const std::exception &e) { std::cerr << "Error: " << e.what() << '\n'; }
@@ -141,6 +150,11 @@ int main()
     if (mesh)  EMeshDelete(mesh);
     try { EMeshAttributeCleanupParallel(); } catch (...) { result = 1; }
     if (model) EModelDelete(model);
+    if (model != nullptr)
+    {
+        std::cerr << "EModelDelete failed to release the model.\n";
+        result = 1;
+    }
     if (acisInitialized && EModelTerminationACIS(&logger) != 0) result = 1;
     return result;
 }
