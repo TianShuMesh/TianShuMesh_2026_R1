@@ -15,13 +15,13 @@
 | 发布信息 | 说明 |
 | --- | --- |
 | **发布版本** | `TianShuMesh 2026 R1` |
-| **发布日期** | 首次发布 `2026-12-05`，最近更新 `2026-12-14` |
-| **支持平台** | **独立桌面软件**按系统[选择安装包](#desktop-cn)，Windows 10 (1607+) / Windows 11 x64 共用一包，Windows 7 SP1 x64 使用专用包。<br>**C++ SDK** 在 Windows 10/11 x64 上使用 VS2022 编译，Release 程序可在 Windows 7 SP1 x64 至 Windows 11 x64 上运行。 |
+| **发布日期** | 首次发布 `2026-12-05`，最近更新 `2026-12-16` |
+| **支持平台** | **独立桌面软件**按系统[选择安装包](#desktop-cn)，默认安装包面向 Windows 11 x64（兼容 Windows 10 1607+ x64），Windows 7 SP1 x64 使用专用包。<br>**C++ SDK** 在 Windows 10/11 x64 上使用 VS2022 编译，Release 程序可在 Windows 7 SP1 x64 至 Windows 11 x64 上运行。 |
 | **交付形态** | **天枢网格独立桌面软件**（交互式桌面安装程序） + **天枢网格 C++ SDK**（Release / Debug 双配置开发包） |
 | **发布仓库** | [TianShuMesh 2026 R1](https://github.com/TianShuMesh/TianShuMesh_2026_R1)（收录于 [EMCAE 产品总库](https://github.com/EMCAE-Support/EMCAE)） |
 | **技术支持与商务联系** | [GitHub Issues](https://github.com/TianShuMesh/TianShuMesh_2026_R1/issues) · `tianshumesh@gmail.com` |
 
-**本次更新**增加了 Windows 7 SP1 x64 专用桌面安装包，移除了 SDK 与核心库中的内部构建路径，修复了四套 SDK 示例及 CP936 环境下的中文路径处理问题，并同步更新中英文 Release Note 与 SDK 帮助文档。
+**本次更新**（`2026-12-16`）升级了天枢网格独立桌面软件双系统安装包（标准包 `v1.0.0.2`，Win7 SP1 适配包 `v1.0.0.4`）：将**模型修复调整为可选步骤**，支持直接在原始 CAD 模型上设置边界/激励/材料、配置面/体网格加密、周期面匹配及全部九种自定义加密并直接执行网格划分；优化未开启修复、有效修复与无有效修复结果时的模型选用及失效属性重绑逻辑，并同步更新中英文 Release Note。
 
 ---
 
@@ -42,8 +42,8 @@
 
 | 文件 / 目录 | 类型 | 说明 |
 | --- | --- | --- |
-| [`TianShuMesh_2026_R1_Standalone_Win10-11_x64_Setup.exe`](TianShuMesh_2026_R1_Standalone_Win10-11_x64_Setup.exe) | 桌面安装包 v1.0.0.1 | Windows 10 (1607+) / Windows 11 x64，222,487,040 B |
-| [`TianShuMesh_2026_R1_Standalone_Win7-SP1_x64_Setup.exe`](TianShuMesh_2026_R1_Standalone_Win7-SP1_x64_Setup.exe) | 桌面安装包 v1.0.0.3 | Windows 7 SP1 x64，223,978,496 B，内置 App-Local UCRT、VC++、MFC 和 Mesa OpenGL 运行库 |
+| [`TianShuMesh_2026_R1_Standalone_Win10-11_x64_Setup.exe`](TianShuMesh_2026_R1_Standalone_Win10-11_x64_Setup.exe) | 桌面安装包 v1.0.0.2 | 默认安装包（适用于 Windows 11 x64，兼容 Windows 10 1607+ x64），222,384,128 B |
+| [`TianShuMesh_2026_R1_Standalone_Win7-SP1_x64_Setup.exe`](TianShuMesh_2026_R1_Standalone_Win7-SP1_x64_Setup.exe) | 桌面安装包 v1.0.0.4 | Windows 7 SP1 x64 适配安装包（对应 `_win7` 包，同步 2026-12-16 v1.0.0.2 功能更新），224,138,752 B，内置 App-Local UCRT、VC++、MFC 和 Mesa OpenGL 运行库 |
 | [`TianShuMesh_2026_R1_SDK/`](TianShuMesh_2026_R1_SDK/) | C++ 开发包 | 22 个公开头文件、Release 与 Debug 导入库及运行库、4 套 VS2022 示例与 5 组工程算例 |
 | [`TianShuMesh_2026_R1_SDK/README.md`](TianShuMesh_2026_R1_SDK/README.md) | 快速指南 | SDK 编译环境要求、4 套示例运行步骤、10 模块接口速查与自有工程接入说明 |
 | [`天枢网格_2026_R1_Release_Note.pdf`](天枢网格_2026_R1_Release_Note.pdf) · [`English`](TianShuMesh_2026_R1_Release_Note.pdf) | 发布说明 | 中英文正式软件发布说明（核心算法、交付清单、适用边界、路线图与许可协议 EULA） |
@@ -101,30 +101,45 @@
 
 - 每个 `.mproj` 工程可组织多套设计。**网格划分模式**从 CAD 模型生成 2D/3D 网格，**网格优化模式**对导入的网格执行拓扑与光顺优化。软件支持中英文界面切换（重启后生效）、多种图标主题及系统内存占用预警。
 - **内置参数化特征建模与多维拾取**：支持工作坐标系（WCS）、基准面、参数化约束草图、基本体（球/方块/柱/锥/环）、拉伸/旋转/扫掠/放样、简单孔/锥孔/沉孔/沉头孔、圆角/倒角/抽壳、布尔并差交及线性/圆周阵列与镜像；提供点/线/面/面片/实体多级拾取、曲线/曲面类型过滤、遮挡重叠候选透视预览及拓扑关联扩展。
-- **电磁前处理、局部加密与周期配对**：内置几何尺寸查询、最短距离/夹角/半径三维标注测量、小面/短边筛查与自动模型修复；支持电磁材料库检索维护（相对介电常数 $\varepsilon_r$、相对磁导率 $\mu_r$、电导率 $\sigma$、电/磁损耗角正切、磁矫顽力，支持 JSON/XML 批量导入）及边界/激励端口定义绑定；支持 CAD 面/体局部尺寸加密、9 类空间自定义加密源（点/线/折线/平面/圆/球/长方体/圆柱/环面）三维轮廓预览与交互式主从周期面配对。
+- **电磁前处理、可选模型修复、局部加密与周期配对**：内置几何尺寸查询、最短距离/夹角/半径三维标注测量、小面/短边筛查与自动模型修复；**模型修复为可选步骤**，支持直接在原始 CAD 模型上设置电磁材料（内置材料库支持相对介电常数 $\varepsilon_r$、相对磁导率 $\mu_r$、电导率 $\sigma$、电/磁损耗角正切、磁矫顽力编辑及 JSON/XML 批量导入）、边界条件与激励端口，并支持在修复前直接使用 CAD 面/体局部尺寸加密、全部 9 类空间自定义加密源（点/线/折线/平面/圆/球/长方体/圆柱/环面）三维轮廓预览及交互式主从周期面配对；当模型变化导致已有属性绑定失效时，支持重新选择目标并绑定。
 - **切面浏览、质量图表与随包案例库**：提供线框、实体、网格边检查与 X/Y/Z 轴向交互切平面；支持 20+ 项四面体质量云图着色、直方图/柱状图/折线图统计、异常单元阈值筛查与一键聚焦隔离、异常清单 CSV 导出及 1080p/4K 白底高清渲染图导出；软件“开始 → 案例库”内置 **9 套典型工程交互案例**（板件自适应、多腔装配属性、单腔局部加密对比、分段腔体剖切、环形结构异常定位、PCB 生成与优化对比、立方体周期匹配、草图拉伸建模、双腔体连续修复）。
+
+### 2026-12-16 流程与模型处理逻辑优化（v1.0.0.2 / Win7 v1.0.0.4）
+
+本次更新将**模型修复调整为可选步骤**，用户可直接基于原始 CAD 模型完成前处理配置与网格划分：
+
+- **功能优化**：
+  - **条件设置**：支持直接在原始模型上设置边界、激励和材料。
+  - **网格控制**：支持直接进行面网格加密、体网格加密及周期面匹配。
+  - **自定义加密**：全部九种自定义加密方式均支持在模型修复前使用。
+  - **网格生成**：取消模型修复的强制前置要求，简化网格划分流程。
+- **模型处理逻辑优化**：
+  - 未开启模型修复时，直接使用原始模型进行网格划分。
+  - 已开启模型修复且存在有效修复结果时，优先使用修复后的模型。
+  - 已开启模型修复但没有有效修复结果时，软件将给出提示并自动使用原始模型。
+  - 当模型变化导致已有属性绑定失效时，支持重新选择目标并进行绑定。
 
 <a id="desktop-cn"></a>
 
 ### 运行环境与快速上手
 
-按目标系统选择一份安装包。版本号标识安装包，产品版本均为 **2026 R1**。
+按目标系统选择一份安装包（产品版本均为 **2026 R1**，两份安装包均包含 `2026-12-16` 流程优化）：
 
 | 操作系统 | 安装包 | 文件版本 | 大小 |
 | --- | --- | --- | ---: |
-| Windows 10 (1607+) / Windows 11 x64 | [`TianShuMesh_2026_R1_Standalone_Win10-11_x64_Setup.exe`](TianShuMesh_2026_R1_Standalone_Win10-11_x64_Setup.exe) | v1.0.0.1 | 222,487,040 B |
-| Windows 7 SP1 x64 | [`TianShuMesh_2026_R1_Standalone_Win7-SP1_x64_Setup.exe`](TianShuMesh_2026_R1_Standalone_Win7-SP1_x64_Setup.exe) | v1.0.0.3 | 223,978,496 B |
+| Windows 11 x64（兼容 Windows 10 1607+ x64，默认安装包） | [`TianShuMesh_2026_R1_Standalone_Win10-11_x64_Setup.exe`](TianShuMesh_2026_R1_Standalone_Win10-11_x64_Setup.exe) | v1.0.0.2 | 222,384,128 B |
+| Windows 7 SP1 x64（对应 `_win7` 适配包） | [`TianShuMesh_2026_R1_Standalone_Win7-SP1_x64_Setup.exe`](TianShuMesh_2026_R1_Standalone_Win7-SP1_x64_Setup.exe) | v1.0.0.4 | 224,138,752 B |
 
 在下载目录运行 `Get-FileHash -Algorithm SHA256 -Path .\TianShuMesh_2026_R1_Standalone_*.exe`，将结果与对应的 **SHA-256** 比对。
 
-- Windows 10/11（v1.0.0.1）`efaca68c5822a77d1b347098c60bccde56b304c4e567bad454b97707dd617601`
-- Windows 7 SP1（v1.0.0.3）`39dcfd34819c2f598b89ea291229a5eb7835ca5cc4762b50c77be315dc3811e0`
+- Windows 10/11（v1.0.0.2）`8a966414172c7135d20ce4e43f993836696737843582607a1ff4c5fa3db7a82c`
+- Windows 7 SP1（v1.0.0.4）`2053118e8b3ed973a0bb68b29afea5ea6d8833d31ca5f380db787f06145aaba0`
 
-**Windows 10/11 安装包**已核对文件版本、大小和 SHA-256。**Windows 7 SP1 安装包**内置 App-Local UCRT、VC++、MFC 和 Mesa OpenGL 运行库，已在 **Windows 7 SP1 x64 Build 7601** 环境实测验证免提权安装、主界面渲染与内置网格剖分。请勿将 SDK `Win7_Offline_Runtime_x64/` 中的 52 个 DLL 复制到桌面软件目录。
+两份安装包均已核对文件版本、大小和 SHA-256。**Windows 7 SP1 安装包**内置 App-Local UCRT、VC++、MFC 和 Mesa OpenGL 运行库，支持免提权安装运行（同架构 Win7 适配打包链路已在 **Windows 7 SP1 x64 Build 7601** 实机验证免提权安装、主界面渲染与内置网格剖分）。请勿将 SDK `Win7_Offline_Runtime_x64/` 中的 52 个 DLL 复制到桌面软件目录。
 
 1. 运行与系统匹配的安装包并启动软件。在“开始”页签新建**网格划分**或**网格优化**工程，也可从**开始 → 案例库**（英文界面 **Start → Examples**）打开随附练习案例。
-2. 在“建模”页签导入 CAD 模型，或通过“特征建模”自建几何。按需测量并筛查小特征，在“模型处理”页签启用**模型修复**并检查修复结果。
-3. 设置材料、边界与激励，按需选择局部加密或周期主从面配对。在“2D / 3D”页签配置全局尺寸与自适应开关，点击**网格生成**。优化工程请点击**网格优化**。任务进度窗格与信息窗口会显示阶段日志。
+2. 在“建模”页签导入 CAD 模型，或通过“特征建模”自建几何。模型修复为**可选步骤**：干净模型可直接进入下一步；若存在脏几何缺陷，可按需测量并筛查小特征，在“模型处理”页签启用**模型修复**并检查修复结果（开启修复但无有效修复结果时将提示并自动回退使用原始模型）。
+3. 直接在原始模型（或修复后模型）上设置材料、边界与激励，按需配置面/体局部加密、全部九种自定义加密或周期主从面配对（模型变化导致属性绑定失效时可重选目标绑定）。在“2D / 3D”页签配置全局尺寸与自适应开关，点击**网格生成**。优化工程请点击**网格优化**。任务进度窗格与信息窗口会显示阶段日志。
 4. 点击**网格展示**打开结果，在“后处理”页签启用 **X/Y/Z 切面**检查内部体单元，运行**评价选择**与**图表展示 / 异常检查**复核网格质量，保存 `.mproj` 工程并导出所需网格文件。
 
 ### 桌面帮助手册配套说明（v1.0，2026-12-04）
@@ -132,6 +147,7 @@
 手册涵盖全部图形界面操作和 9 套练习案例。以下页码按 PDF 阅读器计。
 
 - **安装与选包**请以[本节两份官方安装包](#desktop-cn)为准，替代手册第 5 页的旧目录启动说明。
+- **2026-12-16 流程变更说明**：自 `v1.0.0.2`（Win7 `v1.0.0.4`）起，**模型修复已调整为可选步骤**，可直接在原始 CAD 模型上设置条件、面/体加密、周期面匹配及全部九种自定义加密并生成网格；手册中涉及“网格划分前须先执行模型修复”的描述请以本 README 及最新[《软件发布说明》](天枢网格_2026_R1_Release_Note.pdf)为准。
 - **第 13.8 节周期匹配案例**中引用的周期面命令详见**第 8.5 节**（[中文第 66–71 页](天枢网格_2026_R1_独立桌面软件_帮助文档.pdf#page=66) / [英文第 58–62 页](TianShuMesh_2026_R1_Standalone%20Desktop%20Software_Help.pdf#page=58)）。该处的第 6 章引用有误。
 - **90 天评估条款与支持渠道**见[本 README 第七章](#support-cn)和[《软件发布说明》第 8 章](天枢网格_2026_R1_Release_Note.pdf#page=15)。
 
@@ -232,7 +248,7 @@ $env:PATH = "..\bin\win-x64;$env:PATH"
 
 ## 六、适用边界与后续研发计划
 
-- **独立桌面软件**在 Windows 10 (1607+) / Windows 11 x64 上使用 [`TianShuMesh_2026_R1_Standalone_Win10-11_x64_Setup.exe`](TianShuMesh_2026_R1_Standalone_Win10-11_x64_Setup.exe)（v1.0.0.1），在 Windows 7 SP1 x64 上使用 [`TianShuMesh_2026_R1_Standalone_Win7-SP1_x64_Setup.exe`](TianShuMesh_2026_R1_Standalone_Win7-SP1_x64_Setup.exe)（v1.0.0.3）。[文件大小、SHA-256 和实测范围见第四章](#desktop-cn)。
+- **独立桌面软件**在 Windows 11 x64（兼容 Windows 10 1607+ x64）上使用 [`TianShuMesh_2026_R1_Standalone_Win10-11_x64_Setup.exe`](TianShuMesh_2026_R1_Standalone_Win10-11_x64_Setup.exe)（v1.0.0.2），在 Windows 7 SP1 x64 上使用 [`TianShuMesh_2026_R1_Standalone_Win7-SP1_x64_Setup.exe`](TianShuMesh_2026_R1_Standalone_Win7-SP1_x64_Setup.exe)（v1.0.0.4）。[文件大小、SHA-256 和实测范围见第四章](#desktop-cn)。
 - **C++ SDK** 在 Windows 10/11 x64 上编译。Release 支持 Windows 7 SP1 x64 至 Windows 11 x64；在 Win7 上运行时需一并复制 [`Win7_Offline_Runtime_x64/` 中的 52 个 DLL](TianShuMesh_2026_R1_SDK/Win7_Offline_Runtime_x64/README.md)。Debug 仅供开发机使用。
 - **显式周期面配对**要求全局 `Uniform` 均匀尺寸，同一任务中不能混用局部加密。`EMeshAdaptiveRefine` 支持细化，暂不支持粗化。`Vertex` 逐节点尺寸驱动适用于四面体体网格细化。2026 R1 已交付曲面 AFT 剖分，棱柱边界层网格仍在规划中。
 - **后续重点演进方向**：
@@ -278,14 +294,14 @@ $env:PATH = "..\bin\win-x64;$env:PATH"
 
 **TianShuMesh 2026 R1** generates adaptive unstructured meshes for electromagnetic and multiphysics finite element simulations. It accepts CAD models or closed surface meshes. The desktop application and C++ SDK share a meshing engine that repairs geometry, builds non-manifold topology, controls mesh size, generates and optimizes meshes, and transfers physical attributes from CAD entities to mesh elements. It also supports periodic face matching and adaptive refinement. The 2026 R1 release includes advancing-front surface meshing (AFT). Prismatic boundary layers are planned for a future release.
 
-**Release** `TianShuMesh 2026 R1` · **First released** `2026-12-05` · **Last updated** `2026-12-14`
+**Release** `TianShuMesh 2026 R1` · **First released** `2026-12-05` · **Last updated** `2026-12-16`
 
-This update adds a dedicated Windows 7 SP1 desktop installer, removes internal build paths from the SDK and core libraries, and fixes all four SDK examples, including UTF-8 path handling on CP936 systems. Updated [Release Notes](TianShuMesh_2026_R1_Release_Note.pdf) and the [C++ SDK Manual](TianShuMesh_2026_R1_SDK_Help.pdf) are available in Chinese and English.
+This update (`2026-12-16`) ships refreshed Standalone Desktop Software installers (`v1.0.0.2` standard / `v1.0.0.4` Windows 7 SP1) that make **Model Repair optional**: users can now assign boundaries, excitations, and materials, configure face/volume refinement, periodic face matching, and all nine custom refinement modes, and generate meshes directly on raw CAD geometry, with refined repair-state fallback and attribute target re-binding. Updated [Release Notes](TianShuMesh_2026_R1_Release_Note.pdf) are available in Chinese and English.
 
-**TianShuMesh Standalone Desktop Software** supports multi-design `.mproj` projects, Chinese/English UI switching (takes effect after restart), parametric modeling, CAD repair, material and boundary assignments, 2D/3D meshing, optimization, clipping planes and more than 20 quality metrics. Choose the installer for your system and [check its size and SHA-256](#desktop-en).
+**TianShuMesh Standalone Desktop Software** supports multi-design `.mproj` projects, Chinese/English UI switching (takes effect after restart), parametric modeling, optional CAD repair, material and boundary assignments, 2D/3D meshing, optimization, clipping planes and more than 20 quality metrics. Choose the installer for your system and [check its size and SHA-256](#desktop-en).
 
-- **Windows 10 (1607+) / Windows 11 x64** — [`TianShuMesh_2026_R1_Standalone_Win10-11_x64_Setup.exe`](TianShuMesh_2026_R1_Standalone_Win10-11_x64_Setup.exe) (v1.0.0.1)
-- **Windows 7 SP1 x64** — [`TianShuMesh_2026_R1_Standalone_Win7-SP1_x64_Setup.exe`](TianShuMesh_2026_R1_Standalone_Win7-SP1_x64_Setup.exe) (v1.0.0.3)
+- **Windows 11 x64 (compatible with Windows 10 1607+ x64, default package)** — [`TianShuMesh_2026_R1_Standalone_Win10-11_x64_Setup.exe`](TianShuMesh_2026_R1_Standalone_Win10-11_x64_Setup.exe) (v1.0.0.2)
+- **Windows 7 SP1 x64 (`_win7` package)** — [`TianShuMesh_2026_R1_Standalone_Win7-SP1_x64_Setup.exe`](TianShuMesh_2026_R1_Standalone_Win7-SP1_x64_Setup.exe) (v1.0.0.4)
 
 The **[TianShuMesh C++ SDK](TianShuMesh_2026_R1_SDK/)** includes Release and Debug builds of 10 core modules and `CommonSupport`, 22 public headers, four self-contained Visual Studio 2022 example projects and five electromagnetic CAD models.
 
@@ -297,20 +313,24 @@ The **[TianShuMesh C++ SDK](TianShuMesh_2026_R1_SDK/)** includes Release and Deb
 
 The native desktop application uses **C++ / MFC, HOOPS, ACIS and VTK 9.5**. It runs without a .NET runtime or development tools. Download only the installer for your operating system. Both files use Git LFS. If you clone this repository, run `git lfs install` before cloning.
 
+**2026-12-16 Workflow & Model-Handling Update (`v1.0.0.2` / Win7 `v1.0.0.4`)**:
+- **Functional improvements**: Model Repair is no longer mandatory before meshing. Boundaries, excitations, materials, face/volume mesh refinement, periodic face matching, and all nine custom refinement modes can be configured directly on raw CAD models prior to repair.
+- **Model selection & re-binding logic**: Uses the raw model directly when repair is off; prioritizes the repaired model when repair is enabled and produces a valid result; prompts and automatically falls back to the raw model when repair is enabled without a valid result; and supports re-selecting targets to re-bind attributes invalidated by model changes.
+
 | Operating system | Installer | File version | Size |
 | --- | --- | --- | ---: |
-| Windows 10 (1607+) / Windows 11 x64 | [`TianShuMesh_2026_R1_Standalone_Win10-11_x64_Setup.exe`](TianShuMesh_2026_R1_Standalone_Win10-11_x64_Setup.exe) | v1.0.0.1 | 222,487,040 B |
-| Windows 7 SP1 x64 | [`TianShuMesh_2026_R1_Standalone_Win7-SP1_x64_Setup.exe`](TianShuMesh_2026_R1_Standalone_Win7-SP1_x64_Setup.exe) | v1.0.0.3 | 223,978,496 B |
+| Windows 11 x64 (compatible with Windows 10 1607+ x64, default) | [`TianShuMesh_2026_R1_Standalone_Win10-11_x64_Setup.exe`](TianShuMesh_2026_R1_Standalone_Win10-11_x64_Setup.exe) | v1.0.0.2 | 222,384,128 B |
+| Windows 7 SP1 x64 (`_win7` package, includes 2026-12-16 v1.0.0.2 updates) | [`TianShuMesh_2026_R1_Standalone_Win7-SP1_x64_Setup.exe`](TianShuMesh_2026_R1_Standalone_Win7-SP1_x64_Setup.exe) | v1.0.0.4 | 224,138,752 B |
 
 Run `Get-FileHash -Algorithm SHA256 -Path .\TianShuMesh_2026_R1_Standalone_*.exe` in PowerShell from the download directory. Compare the result with the **SHA-256** for your installer.
 
-- Windows 10/11 (v1.0.0.1) `efaca68c5822a77d1b347098c60bccde56b304c4e567bad454b97707dd617601`
-- Windows 7 SP1 (v1.0.0.3) `39dcfd34819c2f598b89ea291229a5eb7835ca5cc4762b50c77be315dc3811e0`
+- Windows 10/11 (v1.0.0.2) `8a966414172c7135d20ce4e43f993836696737843582607a1ff4c5fa3db7a82c`
+- Windows 7 SP1 (v1.0.0.4) `2053118e8b3ed973a0bb68b29afea5ea6d8833d31ca5f380db787f06145aaba0`
 
-The Windows 10/11 package checks covered file version, byte count and SHA-256. The Windows 7 SP1 package bundles App-Local UCRT, VC++, MFC and Mesa OpenGL runtimes. Tests in a live **Windows 7 SP1 x64 Build 7601** environment confirmed installation without elevation, main window rendering and built-in mesh generation. Do not copy the 52 DLLs from SDK `Win7_Offline_Runtime_x64/` into the desktop installation directory.
+Both installers were verified for file version, byte count, and SHA-256. The Windows 7 SP1 package bundles App-Local UCRT, VC++, MFC, and Mesa OpenGL runtimes for elevation-free installation (the Win7 SP1 App-Local packaging baseline was previously verified in a live **Windows 7 SP1 x64 Build 7601** environment for elevation-free installation, main window rendering, and built-in mesh generation). Do not copy the 52 DLLs from SDK `Win7_Offline_Runtime_x64/` into the desktop installation directory.
 
 1. Run the matching installer. Launch the application and create a **Mesh Generation** or **Mesh Optimization** project, or open a tutorial from **Start → Examples** (Chinese UI “开始 → 案例库”).
-2. Import or build geometry, run **Model Repair** and assign materials and boundary conditions. Choose local refinement or periodic face pairs as needed. Periodic matching requires uniform sizing.
+2. Import or build geometry, and optionally run **Model Repair** if dirty-CAD cleanup is needed (or proceed directly on the raw model). Assign materials, boundaries, and excitations, and configure face/volume refinement, any of the nine custom refinement modes, or periodic face pairs as needed (periodic matching requires uniform sizing).
 3. Click **Generate Mesh**. Use the X/Y/Z clipping planes to inspect internal elements and review quality contours and histograms under **Post-processing**. Save your project and export the mesh.
 
 #### Desktop manual companion notes (v1.0, 2026-12-04)
@@ -318,6 +338,7 @@ The Windows 10/11 package checks covered file version, byte count and SHA-256. T
 The manual covers all GUI operations and nine practice projects. Page numbers below refer to the PDF viewer.
 
 - For installation, use the [two official installers listed above](#desktop-en) according to your operating system. These instructions replace the old directory instructions on page 5.
+- **2026-12-16 workflow update**: Starting with `v1.0.0.2` (Win7 `v1.0.0.4`), **Model Repair is optional** rather than required before assigning conditions, configuring local/custom refinement or periodic pairs, or generating meshes. Where the `v1.0` manual describes repair as a mandatory prerequisite, follow this README and the updated [Release Notes](TianShuMesh_2026_R1_Release_Note.pdf).
 - For the periodic matching exercise in Section 13.8, follow **Section 8.5** ([English pp. 58–62](TianShuMesh_2026_R1_Standalone%20Desktop%20Software_Help.pdf#page=58), [Chinese pp. 66–71](天枢网格_2026_R1_独立桌面软件_帮助文档.pdf#page=66)). The reference to Chapter 6 in that exercise is incorrect.
 - For the 90-day evaluation terms and support channels, see [License and Support](#support-en) and [Chapter 8 of the Release Notes](TianShuMesh_2026_R1_Release_Note.pdf#page=20).
 
